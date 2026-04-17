@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yarro's African Braids | Salon de coiffure</title>
+  <meta name="description" content="Salon de coiffure spécialisé en tresses africaines, braids, locks, twists et coiffures protectrices." />
+  <style>
+    :root {
+      --bg: #f8f4ee;
+      --card: #ffffff;
+      --text: #2e2118;
+      --muted: #6a5748;
+      --primary: #8b5e3c;
+      --primary-dark: #5f3d26;
+      --accent: #d9b38c;
+      --border: #eadfd3;
+      --shadow: 0 10px 30px rgba(46, 33, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(139,94,60,0.95), rgba(95,61,38,0.95));
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      padding: 80px 0 50px;
+      background: radial-gradient(circle at top right, #f1dfcf 0%, var(--bg) 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card img {
+      border-radius: 18px;
+      min-height: 420px;
+      object-fit: cover;
+      background: #e7d7c8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: #fff;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat h3 {
+      color: var(--primary-dark);
+      font-size: 1.4rem;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .pricing .card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 16px 0;
+      color: var(--primary);
+    }
+
+    .card ul {
+      list-style: none;
+      margin: 18px 0;
+    }
+
+    .card ul li {
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #2b1d14;
+      color: #f4e8dc;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    .highlight {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about,
+      .contact-wrap,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Yarro's African Braids</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Salon de coiffure africain • Élégance • Protection • Style</span>
+        <h1>Révélez votre beauté avec des coiffures soignées et durables</h1>
+        <p>
+          Nous réalisons des tresses africaines, braids, twists, locks, cornrows et coiffures protectrices
+          dans une ambiance chaleureuse et professionnelle.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Prendre rendez-vous</a>
+          <a href="#services" class="btn btn-light">Voir les services</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <h3>10+</h3>
+            <p>Styles populaires</p>
+          </div>
+          <div class="stat">
+            <h3>100%</h3>
+            <p>Service attentionné</p>
+          </div>
+          <div class="stat">
+            <h3>6j/7</h3>
+            <p>Disponibilité</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Coiffure femme en salon" />
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nos services</h2>
+        <p>Des coiffures adaptées à votre style, votre routine et vos envies, avec une finition propre et élégante.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Braids / Box Braids</h3>
+          <p>Coiffures protectrices soignées avec plusieurs tailles et longueurs selon vos préférences.</p>
+        </div>
+        <div class="card">
+          <h3>Cornrows</h3>
+          <p>Tresses plaquées modernes ou classiques, parfaites pour un look net et durable.</p>
+        </div>
+        <div class="card">
+          <h3>Twists & Locks</h3>
+          <p>Vanilles, faux locs, retwist locks et styles personnalisés avec finitions propres.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs" class="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>Tarifs</h2>
+        <p>Voici un exemple de grille tarifaire. Tu pourras remplacer ces prix par les tiens.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Tresses simples</h3>
+          <div class="price">$80</div>
+          <ul>
+            <li>✔ Style simple</li>
+            <li>✔ Finition propre</li>
+            <li>✔ Conseils entretien</li>
+          </ul>
+          <a href="#contact" class="btn">Réserver</a>
+        </div>
+        <div class="card">
+          <h3>Box Braids</h3>
+          <div class="price">$150</div>
+          <ul>
+            <li>✔ Taille moyenne</li>
+            <li>✔ Longueur au choix</li>
+            <li>✔ Look tendance</li>
+          </ul>
+          <a href="#contact" class="btn">Réserver</a>
+        </div>
+        <div class="card">
+          <h3>Coiffure premium</h3>
+          <div class="price">$220</div>
+          <ul>
+            <li>✔ Style élaboré</li>
+            <li>✔ Finition haut de gamme</li>
+            <li>✔ Accompagnement personnalisé</li>
+          </ul>
+          <a href="#contact" class="btn">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="container about">
+      <div class="about-box">
+        <div class="section-title" style="text-align:left; margin-bottom:18px;">
+          <h2>À propos du salon</h2>
+        </div>
+        <p>
+          Chez <span class="highlight">Yarro's African Braids</span>, nous mettons en valeur la beauté naturelle
+          avec des coiffures africaines élégantes, durables et adaptées à chaque cliente.
+        </p>
+        <br />
+        <p>
+          Notre objectif est de vous offrir une expérience agréable, un service professionnel et un résultat qui vous fait sentir belle et confiante.
+        </p>
+      </div>
+      <div class="about-box">
+        <h3>Pourquoi nous choisir ?</h3>
+        <ul>
+          <li>✔ Accueil chaleureux</li>
+          <li>✔ Travail soigné</li>
+          <li>✔ Styles modernes et traditionnels</li>
+          <li>✔ Salon adapté aux femmes et enfants</li>
+          <li>✔ Réservation simple et rapide</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact & Réservation</h2>
+        <p>Ajoute ici ton vrai numéro, ton adresse et ton WhatsApp pour recevoir des rendez-vous.</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="card">
+          <h3>Informations</h3>
+          <p><strong>Salon :</strong> Yarro's African Braids</p>
+          <p><strong>Téléphone :</strong> +1 000 000 0000</p>
+          <p><strong>WhatsApp :</strong> +1 000 000 0000</p>
+          <p><strong>Adresse :</strong> Ton adresse ici</p>
+          <p><strong>Horaires :</strong> Lundi - Samedi, 9h00 - 19h00</p>
+        </div>
+        <div class="card">
+          <h3>Envoyer une demande</h3>
+          <form>
+            <input type="text" placeholder="Votre nom" required />
+            <input type="tel" placeholder="Votre numéro" required />
+            <select required>
+              <option value="">Choisissez un service</option>
+              <option>Braids</option>
+              <option>Cornrows</option>
+              <option>Twists</option>
+              <option>Locks</option>
+            </select>
+            <textarea placeholder="Décrivez la coiffure souhaitée"></textarea>
+            <button type="submit" class="btn">Envoyer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Yarro's African Braids — Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
